@@ -1,5 +1,6 @@
 
 import React, { useState, useMemo, useEffect, startTransition } from 'react';
+import { TrendingUp, CalendarRange, BarChart3, Table2, Truck, ScatterChart, Wheat, ShieldAlert } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { LoginScreen } from './components/LoginScreen';
 import { MultiTrendChart } from './components/MultiTrendChart';
@@ -22,7 +23,6 @@ import { ChartZoomModal } from './components/ChartZoomModal';
 import { ChevronRightIcon } from './components/icons/ChevronRightIcon';
 import { ChevronLeftIcon } from './components/icons/ChevronLeftIcon';
 import { FileUpload } from './components/FileUpload';
-import { UploadIcon } from './components/icons/UploadIcon';
 import { InfoIcon } from './components/icons/InfoIcon';
 import { KpiCard } from './components/KpiCard';
 import { getNutrientIcon } from './components/icons/getNutrientIcon';
@@ -35,9 +35,6 @@ import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { parseFlexibleDate, detectDateFormat } from './dateParser';
 import { DataSourceSelector } from './components/DataSourceSelector';
-import { GoogleSheetModal } from './components/GoogleSheetModal';
-import { fetchGoogleSheetCsv } from './googleSheetsService';
-import { RefreshCw, Cloud, Sun, Moon } from 'lucide-react';
 import { 
     decodeFileBuffer, 
     normalizeHeaderKey, 
@@ -96,13 +93,11 @@ const App: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
     const [isSampleData, setIsSampleData] = useState<boolean>(true);
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-    const [isSheetModalOpen, setIsSheetModalOpen] = useState<boolean>(false);
     
     const [zoomConfig, setZoomConfig] = useState<ZoomConfig | null>(null);
     const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
     const [isGeneratingPdf, setIsGeneratingPdf] = useState<boolean>(false);
-    const [isPdfWhiteMode, setIsPdfWhiteMode] = useState<boolean>(false);
-    const isEffectiveWhiteTheme = isGeneratingPdf || isPdfWhiteMode;
+    const isEffectiveWhiteTheme = true;
     
     const handleGeneratePdf = async () => {
         setIsGeneratingPdf(true);
@@ -295,24 +290,6 @@ const App: React.FC = () => {
         } catch (e: any) {
             setError(`Error al procesar Google Sheets: ${e.message}`);
         } finally {
-            setIsLoading(false);
-        }
-    };
-
-    const handleQuickGoogleSheetSync = async () => {
-        const savedUrl = typeof window !== 'undefined' ? localStorage.getItem('labadvice_google_sheet_url') : null;
-        if (!savedUrl) {
-            setError('No tienes ningún enlace de Google Sheets guardado. Pega la URL en el panel lateral en "Origen de Datos".');
-            return;
-        }
-
-        try {
-            setIsLoading(true);
-            setError(null);
-            const csvText = await fetchGoogleSheetCsv(savedUrl);
-            handleGoogleSheetLoaded(csvText, 'Google Sheets');
-        } catch (err: any) {
-            setError(`Error al sincronizar Google Sheets: ${err.message || String(err)}`);
             setIsLoading(false);
         }
     };
@@ -574,7 +551,7 @@ const App: React.FC = () => {
     }
 
     return (
-        <div className="min-h-screen bg-transparent text-slate-100 flex flex-col md:flex-row overflow-hidden">
+        <div className="min-h-screen bg-white text-slate-900 flex flex-col md:flex-row overflow-hidden">
             <Sidebar
                 user={user}
                 onLogout={handleLogout}
@@ -615,11 +592,11 @@ const App: React.FC = () => {
                 onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
             />
 
-            <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-auto relative h-screen">
+            <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-auto relative h-screen bg-white">
                 {isSidebarCollapsed && (
                     <button 
                         onClick={() => setIsSidebarCollapsed(false)}
-                        className="hidden md:flex absolute top-4 left-4 z-40 p-2 bg-ui-card border border-ui-border text-slate-400 hover:text-ui-accent rounded-lg shadow-md transition-all hover:scale-105"
+                        className="hidden md:flex absolute top-4 left-4 z-40 p-2 bg-white border border-slate-200 text-slate-600 hover:text-sky-700 hover:bg-slate-50 rounded-lg shadow-sm transition-all hover:scale-105"
                         title="Expandir menú"
                     >
                         <ChevronRightIcon />
@@ -630,7 +607,7 @@ const App: React.FC = () => {
                 {!isSidebarCollapsed && (
                     <button 
                         onClick={() => setIsSidebarCollapsed(true)}
-                        className="md:hidden mb-4 p-2 bg-ui-card border border-ui-border text-slate-400 rounded-lg flex items-center justify-center w-full shadow-sm"
+                        className="md:hidden mb-4 p-2 bg-white border border-slate-200 text-slate-700 rounded-lg flex items-center justify-center w-full shadow-sm"
                     >
                         <span className="text-sm font-semibold mr-2">Ocultar Filtros</span>
                         <ChevronLeftIcon />
@@ -639,7 +616,7 @@ const App: React.FC = () => {
                 {isSidebarCollapsed && (
                     <button 
                         onClick={() => setIsSidebarCollapsed(false)}
-                        className="md:hidden mb-4 p-2 bg-ui-card border border-ui-border text-ui-accent rounded-lg flex items-center justify-center w-full shadow-sm"
+                        className="md:hidden mb-4 p-2 bg-white border border-slate-200 text-sky-700 rounded-lg flex items-center justify-center w-full shadow-sm"
                     >
                         <span className="text-sm font-semibold mr-2">Mostrar Filtros</span>
                         <ChevronRightIcon />
@@ -648,13 +625,13 @@ const App: React.FC = () => {
 
                 {isLoading ? (
                      <div className="flex items-center justify-center h-full">
-                        <div className="animate-spin h-10 w-10 border-4 border-cyan-500 border-t-transparent rounded-full"></div>
+                        <div className="animate-spin h-10 w-10 border-4 border-sky-600 border-t-transparent rounded-full"></div>
                     </div>
                 ) : rawData.length === 0 ? (
                     <div className="flex items-center justify-center h-full py-8">
-                        <div className="text-center p-8 bg-ui-card border border-ui-border rounded-xl max-w-lg w-full shadow-xl flex flex-col items-center">
-                            <h2 className="text-2xl font-bold text-slate-100 mb-2">Cargar Datos de Laboratorio</h2>
-                            <p className="text-slate-400 mb-6 text-sm">
+                        <div className="text-center p-8 bg-slate-100 border border-slate-300 rounded-2xl max-w-lg w-full shadow-lg flex flex-col items-center">
+                            <h2 className="text-2xl font-bold text-slate-900 mb-2">Cargar Datos de Laboratorio</h2>
+                            <p className="text-slate-600 mb-6 text-sm">
                                 Elige tu método preferido: sube un archivo local (Excel / CSV) o conecta tu Google Sheet alojado en Google Drive.
                             </p>
                             <div className="w-full">
@@ -671,114 +648,101 @@ const App: React.FC = () => {
                     </div>
                 ) : (
                     <>
-                        <header className="mb-6">
-                            <div className="bg-ui-card rounded-xl border border-ui-border p-4 md:p-6 flex flex-col xl:flex-row items-center justify-between gap-4">
-                                <div className="flex flex-wrap gap-2 w-full xl:w-auto">
-                                    {[
-                                        { id: 'general', label: 'Tendencias' },
-                                        { id: 'monthly_trends', label: 'Tendencias Mensuales' },
-                                        { id: 'histograms', label: 'Distribución' },
-                                        { id: 'statistics', label: 'Estadísticas' },
-                                        { id: 'supplier_quality', label: 'Proveedores' },
-                                        { id: 'pca', label: 'Análisis PCA' }
-                                    ].map((tab) => (
+                        <header className="mb-6 max-w-[1600px] mx-auto px-2 md:px-4">
+                            <div className="bg-slate-100 rounded-xl border border-slate-300 shadow-sm p-3.5 md:p-4 flex flex-col xl:flex-row items-center justify-between gap-4">
+                                <div className="flex flex-wrap items-center justify-center xl:justify-start xl:pl-6 2xl:pl-14 gap-2 w-full xl:flex-1">
+                                    <nav aria-label="Vistas principales" className="flex flex-wrap items-center justify-center xl:justify-start gap-2">
+                                        {[
+                                            { id: 'general', label: 'Tendencias', Icon: TrendingUp },
+                                            { id: 'monthly_trends', label: 'Tendencias Mensuales', Icon: CalendarRange },
+                                            { id: 'histograms', label: 'Distribución', Icon: BarChart3 },
+                                            { id: 'statistics', label: 'Estadísticas', Icon: Table2 },
+                                            { id: 'supplier_quality', label: 'Proveedores', Icon: Truck },
+                                            { id: 'pca', label: 'Análisis PCA', Icon: ScatterChart }
+                                        ].map(({ id, label, Icon }) => (
+                                            <button
+                                                key={id}
+                                                type="button"
+                                                title={label}
+                                                aria-label={label}
+                                                aria-pressed={currentView === id}
+                                                onClick={() => {
+                                                    startTransition(() => {
+                                                        setCurrentView(id as ViewMode);
+                                                    });
+                                                }}
+                                                className={`group relative flex items-center justify-center w-11 h-10 rounded-lg transition-all border cursor-pointer ${
+                                                    currentView === id
+                                                        ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                                                        : 'bg-slate-200/75 border-slate-300/80 text-slate-700 hover:bg-slate-200 hover:text-slate-900'
+                                                }`}
+                                            >
+                                                <Icon className="w-5 h-5" strokeWidth={2} />
+                                                <span className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shadow-md z-50">
+                                                    {label}
+                                                </span>
+                                            </button>
+                                        ))}
+                                    </nav>
+
+                                    <div className="hidden sm:block h-7 w-px bg-slate-300 mx-1" aria-hidden="true" />
+
+                                    <div role="group" aria-label="Categoría de análisis" className="flex items-center justify-center gap-2">
                                         <button
-                                            key={tab.id}
-                                            onClick={() => {
-                                                startTransition(() => {
-                                                    setCurrentView(tab.id as ViewMode);
-                                                });
-                                            }}
-                                            className={`px-5 py-2.5 rounded-lg text-sm font-bold transition-all whitespace-nowrap border ${
-                                                currentView === tab.id
-                                                    ? 'bg-ui-accent text-[#040d1a] border-ui-accent shadow-[0_0_15px_rgba(0,222,255,0.3)]'
-                                                    : 'bg-ui-card border-ui-border text-slate-300 hover:bg-ui-darkest'
+                                            type="button"
+                                            title="Calidad Nutricional"
+                                            aria-label="Calidad Nutricional"
+                                            aria-pressed={selectedCategory === 'nutrients'}
+                                            onClick={() => setSelectedCategory('nutrients')}
+                                            className={`group relative flex items-center justify-center w-11 h-10 rounded-lg transition-all border cursor-pointer ${
+                                                selectedCategory === 'nutrients'
+                                                    ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                                                    : 'bg-slate-200/75 border-slate-300/80 text-slate-700 hover:bg-slate-200 hover:text-slate-900'
                                             }`}
                                         >
-                                            {tab.label}
+                                            <Wheat className="w-5 h-5" strokeWidth={2} />
+                                            <span className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shadow-md z-50">
+                                                Calidad Nutricional
+                                            </span>
                                         </button>
-                                    ))}
-                                </div>
-                                <div className="flex flex-wrap items-center gap-3 w-full xl:w-auto md:justify-end">
-                                    <button
-                                        type="button"
-                                        onClick={() => setIsSheetModalOpen(true)}
-                                        disabled={isLoading}
-                                        className="px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap text-emerald-300 bg-emerald-950/40 hover:bg-emerald-900/40 border border-emerald-500/40 shadow-sm flex items-center group disabled:opacity-50 cursor-pointer"
-                                        title="Conectar o sincronizar con Google Sheets"
-                                    >
-                                        <RefreshCw className={`w-4 h-4 mr-2 text-emerald-400 ${isLoading ? 'animate-spin' : 'group-hover:rotate-180 transition-transform duration-500'}`} />
-                                        <span>Sincronizar Sheets</span>
-                                    </button>
-                                    <div>
-                                        <label className="px-4 py-2.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap text-slate-300 bg-ui-card border border-ui-border shadow-sm hover:bg-transparentest cursor-pointer flex items-center group">
-                                            {isLoading ? (
-                                                <>
-                                                    <svg className="animate-spin h-4 w-4 text-slate-400 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                                    </svg>
-                                                    <span>Subiendo...</span>
-                                                </>
-                                            ) : (
-                                                <>
-                                                    <UploadIcon className="w-4 h-4 mr-2" />
-                                                    <span>Subir Excel / CSV</span>
-                                                </>
-                                            )}
-                                            <input 
-                                                type="file" 
-                                                className="hidden" 
-                                                onChange={(e) => {
-                                                    if (e.target.files && e.target.files.length > 0) {
-                                                        handleFileParse(e.target.files[0]);
-                                                    }
-                                                }} 
-                                                accept=".xlsx, .xls, .csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel, text/csv" 
-                                                disabled={isLoading}
-                                            />
-                                        </label>
+                                        <button
+                                            type="button"
+                                            title="Micotoxinas"
+                                            aria-label="Micotoxinas"
+                                            aria-pressed={selectedCategory === 'mycotoxins'}
+                                            onClick={() => setSelectedCategory('mycotoxins')}
+                                            className={`group relative flex items-center justify-center w-11 h-10 rounded-lg transition-all border cursor-pointer ${
+                                                selectedCategory === 'mycotoxins'
+                                                    ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
+                                                    : 'bg-slate-200/75 border-slate-300/80 text-slate-700 hover:bg-slate-200 hover:text-slate-900'
+                                            }`}
+                                        >
+                                            <ShieldAlert className="w-5 h-5" strokeWidth={2} />
+                                            <span className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shadow-md z-50">
+                                                Micotoxinas
+                                            </span>
+                                        </button>
                                     </div>
+                                </div>
+                                <div className="flex flex-wrap items-center justify-center xl:justify-end gap-3 w-full xl:w-auto shrink-0">
                                     <select
                                            value={selectedMaterial}
                                            onChange={(e) => setSelectedMaterial(e.target.value)}
-                                           className="bg-ui-darkest border border-ui-border text-slate-100 font-bold rounded-lg px-4 py-2.5 uppercase w-full md:w-48 appearance-none focus:ring-1 focus:ring-ui-accent outline-none"
+                                           className="bg-white border border-slate-300 text-slate-900 font-bold rounded-lg px-4 py-2.5 uppercase w-full md:w-48 appearance-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-600 outline-none cursor-pointer"
                                     >
                                         {availableMaterials.map(mat => (
                                             <option key={mat} value={mat}>{mat}</option>
                                         ))}
                                     </select>
                                     <button
-                                        type="button"
-                                        onClick={() => setIsPdfWhiteMode(!isPdfWhiteMode)}
-                                        className={`flex items-center justify-center border py-2 px-3 rounded-lg transition-all text-xs font-bold gap-1.5 shrink-0 ${
-                                            isPdfWhiteMode 
-                                                ? 'bg-amber-400/15 text-amber-300 border-amber-400/40 hover:bg-amber-400/25 shadow-sm' 
-                                                : 'bg-ui-darkest border-ui-border text-slate-300 hover:border-ui-accent hover:text-ui-accent'
-                                        }`}
-                                        title={isPdfWhiteMode ? 'Regresar a vista oscura' : 'Vista previa del reporte en fondo blanco'}
-                                    >
-                                        {isPdfWhiteMode ? (
-                                            <>
-                                                <Moon className="w-3.5 h-3.5 text-amber-300" />
-                                                <span className="hidden sm:inline">Modo Oscuro</span>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <Sun className="w-3.5 h-3.5 text-amber-400" />
-                                                <span className="hidden sm:inline">Fondo Blanco</span>
-                                            </>
-                                        )}
-                                    </button>
-                                    <button
                                         onClick={handleGeneratePdf}
-                                        className="flex items-center justify-center bg-ui-accent text-[#040d1a] font-bold py-2.5 px-4 rounded-lg hover:bg-cyan-300 transition-all shadow-[0_0_15px_rgba(0,222,255,0.25)] shrink-0 disabled:opacity-50"
+                                        className="flex items-center justify-center bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-lg transition-all shadow-sm shrink-0 disabled:opacity-50 cursor-pointer"
                                         disabled={multiTrendData.length === 0 || isLoading || isGeneratingPdf}
                                         title="Descargar Reporte PDF con fondo blanco"
                                     >
                                         {isGeneratingPdf ? (
                                             <div className="flex items-center space-x-2">
-                                                <div className="animate-spin h-4 w-4 border-2 border-[#040d1a] border-t-transparent rounded-full" />
+                                                <div className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full" />
                                                 <span className="text-xs">Generando PDF...</span>
                                             </div>
                                         ) : (
@@ -793,11 +757,7 @@ const App: React.FC = () => {
                         </header>
                         
                         <div 
-                            className={`max-w-[1600px] mx-auto p-4 md:p-6 transition-all duration-300 ${
-                                isEffectiveWhiteTheme 
-                                    ? 'bg-white text-slate-800 rounded-2xl shadow-xl border border-slate-200' 
-                                    : 'bg-transparent text-slate-100'
-                            }`} 
+                            className="max-w-[1600px] mx-auto p-2 md:p-4 bg-white text-slate-900 transition-all duration-300" 
                             id="report-content"
                         >
                             {selectedCliente !== ALL_FILTER && (
@@ -872,52 +832,28 @@ const App: React.FC = () => {
 
                             {((isGeneratingPdf && currentView !== 'pca') || ['general', 'histograms', 'monthly_trends'].includes(currentView)) && (
                                 <div className="space-y-8">
-                                    {!isGeneratingPdf && (
-                                        <div className="flex bg-ui-card shrink-0 p-1 rounded-xl border border-ui-border max-w-sm sm:max-w-md">
-                                            <button
-                                                onClick={() => setSelectedCategory('nutrients')}
-                                                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all text-center uppercase tracking-wider ${
-                                                    selectedCategory === 'nutrients'
-                                                        ? 'bg-ui-accent text-[#040d1a] shadow-sm'
-                                                        : 'text-slate-400 hover:text-slate-200'
-                                                }`}
-                                            >
-                                                Calidad Nutricional
-                                            </button>
-                                            <button
-                                                onClick={() => setSelectedCategory('mycotoxins')}
-                                                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all text-center uppercase tracking-wider ${
-                                                    selectedCategory === 'mycotoxins'
-                                                        ? 'bg-ui-accent text-[#040d1a] shadow-sm'
-                                                        : 'text-slate-400 hover:text-slate-200'
-                                                }`}
-                                            >
-                                                Micotoxinas
-                                            </button>
-                                        </div>
-                                    )}
 
                                     {selectedCategory === 'mycotoxins' && (
                                         <div className="animate-fade-in space-y-6">
                                             {/* Species Selector Card */}
                                             {!isGeneratingPdf && (
-                                                <div className="bg-ui-card rounded-xl border border-ui-border p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                                                <div className="bg-slate-100 rounded-xl border border-slate-300 shadow-sm p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                                                     <div className="space-y-1">
                                                         <div className="flex items-center gap-2">
-                                                            <span className="flex h-2 w-2 rounded-full bg-ui-accent animate-pulse" />
-                                                            <h3 className="font-bold text-slate-100 text-sm">Monitoreo de Límites por Especie Destino</h3>
+                                                            <span className="flex h-2 w-2 rounded-full bg-sky-600 animate-pulse" />
+                                                            <h3 className="font-bold text-slate-900 text-sm">Monitoreo de Límites por Especie Destino</h3>
                                                         </div>
-                                                        <p className="text-xs text-slate-400">
+                                                        <p className="text-xs text-slate-600">
                                                             Configura los límites máximos y transiciones de riesgo específicos de micotoxinas según la clasificación zootécnica de la imagen de control brindada.
                                                         </p>
                                                     </div>
                                                     <div className="flex items-center gap-2">
-                                                        <span className="text-xs font-semibold text-slate-400">Especie:</span>
+                                                        <span className="text-xs font-semibold text-slate-700">Especie:</span>
                                                         <select
                                                             id="species-select"
                                                             value={selectedSpecies}
                                                             onChange={(e) => setSelectedSpecies(e.target.value)}
-                                                            className="bg-ui-darkest border border-ui-border rounded-lg shadow-sm px-3 py-2 text-xs focus:ring-1 focus:ring-ui-accent focus:border-ui-accent text-slate-100 font-semibold min-w-[200px]"
+                                                            className="bg-slate-50 border border-slate-300 rounded-lg shadow-sm px-3 py-2 text-xs focus:ring-2 focus:ring-sky-500/30 focus:border-sky-600 text-slate-900 font-semibold min-w-[200px]"
                                                         >
                                                             {SPECIES_LABELS.map(lbl => (
                                                                 <option key={lbl.key} value={lbl.key}>{lbl.label}</option>
@@ -1040,8 +976,8 @@ const App: React.FC = () => {
                                     {(!isGeneratingPdf && currentView === 'general') && (
                                         <div className="animate-fade-in mt-8">
                                             <div className="mb-6 px-1">
-                                                <h2 className={`text-xl font-bold ${isEffectiveWhiteTheme ? 'text-slate-900' : 'text-slate-100'}`}>Tendencias de Parámetros</h2>
-                                                <p className={`text-sm mt-1 ${isEffectiveWhiteTheme ? 'text-slate-600 font-medium' : 'text-slate-400'}`}>Valor promedio de cada parámetro a lo largo del tiempo según los filtros actuales.</p>
+                                                <h2 className="text-xl font-bold text-slate-900">Tendencias de Parámetros</h2>
+                                                <p className="text-sm mt-1 text-slate-600 font-medium">Valor promedio de cada parámetro a lo largo del tiempo según los filtros actuales.</p>
                                             </div>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                 {availableNutrients.map((nutrient) => {
@@ -1053,94 +989,83 @@ const App: React.FC = () => {
                                                     const cleanLabel = nutrient.label.replace(/\s*\(.*?\)/, '');
 
                                                     return (
-                                                        <div key={`trend-${nutrient.key}`} className={`relative rounded-xl p-5 border shadow-sm ${
-                                                            isEffectiveWhiteTheme ? 'bg-white border-slate-200 text-slate-800' : 'bg-ui-card border-ui-border shadow-lg'
-                                                        }`}>
-                                                            <div className={`flex items-center space-x-2 border-b pb-3 mb-4 ${
-                                                                isEffectiveWhiteTheme ? 'border-slate-200' : 'border-ui-border/50'
-                                                            }`}>
-                                                                <div className={isEffectiveWhiteTheme ? 'text-sky-700' : 'text-slate-400'}>
+                                                        <div key={`trend-${nutrient.key}`} className="relative rounded-xl p-5 border shadow-sm bg-slate-100 border-slate-300 text-slate-800">
+                                                            <div className="flex items-center space-x-2 border-b pb-3 mb-4 border-slate-300/80">
+                                                                <div className="text-sky-700">
                                                                     {getNutrientIcon(nutrient.key, "w-5 h-5")}
                                                                 </div>
-                                                                <h3 className={`text-[14px] font-bold ${
-                                                                    isEffectiveWhiteTheme ? 'text-slate-900' : 'text-slate-200'
-                                                                }`}>Tendencia de {cleanLabel}</h3>
+                                                                <h3 className="text-[14px] font-bold text-slate-900">Tendencia de {cleanLabel}</h3>
                                                             </div>
-                                                            <div className="h-[220px]" onClick={() => setZoomConfig({ type: 'daily', key: nutrient.key })}>
-                                                                <TrendChart 
-                                                                    data={chartData} 
-                                                                    nutrient={nutrient.label} 
-                                                                    color={nutrient.color || '#0ea5e9'}
-                                                                    isPdfMode={isEffectiveWhiteTheme}
-                                                                />
-                                                            </div>
-                                                        </div>
-                                                    );
-                                                })}
-                                            </div>
-                                        </div>
-                                    )}
+                                                            <div className="h-[220px] cursor-pointer" onClick={() => setZoomConfig({ type: 'daily', key: nutrient.key })}>
+                                    <TrendChart 
+                                        data={chartData} 
+                                        nutrient={nutrient.label} 
+                                        color={nutrient.color || '#0ea5e9'}
+                                        isPdfMode={true}
+                                        hideBrush={isGeneratingPdf}
+                                    />
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+        )}
 
-                                    {(!isGeneratingPdf && currentView === 'histograms') && (
-                                        <div className="animate-fade-in mt-8">
-                                            <div className="mb-6 px-1">
-                                                <h2 className={`text-xl font-bold ${isEffectiveWhiteTheme ? 'text-slate-900' : 'text-slate-100'}`}>Distribución de Parámetros</h2>
-                                                <p className={`text-sm mt-1 ${isEffectiveWhiteTheme ? 'text-slate-600 font-medium' : 'text-slate-400'}`}>Histograma de cada parámetro en todas las muestras según los filtros actuales.</p>
-                                            </div>
-                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                                {availableNutrients.map((nutrient) => {
-                                                    const chartData = multiTrendData
-                                                        .filter(d => d[nutrient.key] !== undefined && d[nutrient.key] !== null && d[nutrient.key] !== '' && Number(d[nutrient.key]) !== 0)
-                                                        .map(d => ({ date: d.date, value: Number(d[nutrient.key]), noId: d.noId, lote: d.lote }));
-                                                    
-                                                    if (chartData.length === 0) return null;
-                                                    const cleanLabel = nutrient.label.replace(/\s*\(.*?\)/, '');
+        {(!isGeneratingPdf && currentView === 'histograms') && (
+            <div className="animate-fade-in mt-8">
+                <div className="mb-6 px-1">
+                    <h2 className="text-xl font-bold text-slate-900">Distribución de Parámetros</h2>
+                    <p className="text-sm mt-1 text-slate-600 font-medium">Histograma de cada parámetro en todas las muestras según los filtros actuales.</p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {availableNutrients.map((nutrient) => {
+                        const chartData = multiTrendData
+                            .filter(d => d[nutrient.key] !== undefined && d[nutrient.key] !== null && d[nutrient.key] !== '' && Number(d[nutrient.key]) !== 0)
+                            .map(d => ({ date: d.date, value: Number(d[nutrient.key]), noId: d.noId, lote: d.lote }));
+                        
+                        if (chartData.length === 0) return null;
+                        const cleanLabel = nutrient.label.replace(/\s*\(.*?\)/, '');
 
-                                                    return (
-                                                        <div key={`hist-${nutrient.key}`} className={`relative rounded-xl p-5 border shadow-sm ${
-                                                            isEffectiveWhiteTheme ? 'bg-white border-slate-200 text-slate-800' : 'bg-ui-card border-ui-border shadow-lg'
-                                                        }`}>
-                                                            <div className={`flex items-center space-x-2 border-b pb-3 mb-4 ${
-                                                                isEffectiveWhiteTheme ? 'border-slate-200' : 'border-ui-border/50'
-                                                            }`}>
-                                                                <div className={isEffectiveWhiteTheme ? 'text-sky-700' : 'text-slate-400'}>
-                                                                    {getNutrientIcon(nutrient.key, "w-5 h-5")}
-                                                                </div>
-                                                                <h3 className={`text-[14px] font-bold ${
-                                                                    isEffectiveWhiteTheme ? 'text-slate-900' : 'text-slate-200'
-                                                                }`}>Distribución de {cleanLabel}</h3>
-                                                            </div>
-                                                            <div className="h-[220px]" onClick={() => setZoomConfig({ type: 'histogram', key: nutrient.key })}>
-                                                                <HistogramChart 
-                                                                    data={chartData} 
-                                                                    nutrient={nutrient.label} 
-                                                                    color={nutrient.color || '#f97316'}
-                                                                    isCompact={false}
-                                                                    isPdfMode={isEffectiveWhiteTheme}
-                                                                />
-                                                            </div>
-                                                        </div>
-                                                    );
-                                                })}
-                                            </div>
-                                        </div>
-                                    )}                                </div>
+                        return (
+                            <div key={`hist-${nutrient.key}`} className="relative rounded-xl p-5 border shadow-sm bg-slate-100 border-slate-300 text-slate-800">
+                                <div className="flex items-center space-x-2 border-b pb-3 mb-4 border-slate-300/80">
+                                    <div className="text-sky-700">
+                                        {getNutrientIcon(nutrient.key, "w-5 h-5")}
+                                    </div>
+                                    <h3 className="text-[14px] font-bold text-slate-900">Distribución de {cleanLabel}</h3>
+                                </div>
+                                <div className="h-[220px] cursor-pointer" onClick={() => setZoomConfig({ type: 'histogram', key: nutrient.key })}>
+                                    <HistogramChart 
+                                        data={chartData} 
+                                        nutrient={nutrient.label} 
+                                        color={nutrient.color || '#f97316'}
+                                        isCompact={false}
+                                        isPdfMode={true}
+                                    />
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+        )}                                </div>
                             )}
 
                             {(!isGeneratingPdf && currentView === 'monthly_trends') && (
                                 <div className="animate-fade-in mt-8">
-                                    <h2 className={`text-xl font-bold mb-2 px-1 flex items-center ${isEffectiveWhiteTheme ? 'text-slate-900' : 'text-slate-100'}`}>
+                                    <h2 className="text-xl font-bold mb-2 px-1 flex items-center text-slate-900">
                                         <CalendarIcon />
                                         <span className="ml-2">Promedios Mensuales Consolidados</span>
                                     </h2>
-                                    <p className={`text-xs mb-6 px-1 ml-7 max-w-4xl leading-relaxed ${isEffectiveWhiteTheme ? 'text-slate-600 font-medium' : 'text-slate-400'}`}>
-                                        Estas tarjetas muestran el promedio consolidado correspondiente al <span className={isEffectiveWhiteTheme ? 'text-slate-900 font-bold' : 'text-slate-200 font-semibold'}>último mes con datos registrados</span> en su secuencia. Los indicadores visuales superiores muestran el <span className={isEffectiveWhiteTheme ? 'text-slate-900 font-bold' : 'text-slate-200 font-semibold'}>promedio general acumulado</span> de todos los registros en el periodo seleccionado.
+                                    <p className="text-xs mb-6 px-1 ml-7 max-w-4xl leading-relaxed text-slate-600 font-medium">
+                                        Estas tarjetas muestran el promedio consolidado correspondiente al <span className="text-slate-900 font-bold">último mes con datos registrados</span> en su secuencia. Los indicadores visuales superiores muestran el <span className="text-slate-900 font-bold">promedio general acumulado</span> de todos los registros en el periodo seleccionado.
                                     </p>
                                     <ParameterMonthlyTrends 
                                         data={multiTrendData} 
                                         onExpand={(key) => setZoomConfig({ type: 'monthly', key })}
                                         category={selectedCategory}
-                                        isPdfMode={isEffectiveWhiteTheme}
+                                        isPdfMode={true}
                                     />
                                 </div>
                             )}
@@ -1148,20 +1073,16 @@ const App: React.FC = () => {
                             {((isGeneratingPdf && currentView !== 'pca') || currentView === 'statistics') && (
                                 <div className="animate-fade-in mt-8 space-y-8">
                                     <div>
-                                        <h2 className={`text-xl font-bold mb-6 px-1 flex items-center ${isEffectiveWhiteTheme ? 'text-slate-900' : 'text-slate-100'}`}>
+                                        <h2 className="text-xl font-bold mb-6 px-1 flex items-center text-slate-900">
                                             <TableIcon />
                                             <span className="ml-2">Estadísticas Descriptivas</span>
                                         </h2>
-                                        <div className={`border text-sm max-w-full overflow-auto rounded-2xl p-6 shadow-sm ${
-                                            isEffectiveWhiteTheme ? 'bg-white border-slate-200 text-slate-800' : 'bg-ui-card border-ui-border'
-                                        }`}>
-                                            <h3 className={`font-bold mb-4 text-xs uppercase tracking-widest flex items-center ${
-                                                isEffectiveWhiteTheme ? 'text-slate-700' : 'text-slate-300'
-                                            }`}>
+                                        <div className="border text-sm max-w-full overflow-auto rounded-2xl p-6 shadow-sm bg-slate-100 border-slate-300 text-slate-800">
+                                            <h3 className="font-bold mb-4 text-xs uppercase tracking-widest flex items-center text-slate-700">
                                                 <span className="mr-2"><TableIcon /></span> 
                                                 Tabla de Calidad: {selectedMaterial}
                                             </h3>
-                                            <NutrientStatsTable data={multiTrendData} material={selectedMaterial} category={selectedCategory} isPdfMode={isEffectiveWhiteTheme} />
+                                            <NutrientStatsTable data={multiTrendData} material={selectedMaterial} category={selectedCategory} isPdfMode={true} hideExportButton={isGeneratingPdf} />
                                         </div>
                                     </div>
                                 </div>
@@ -1169,7 +1090,7 @@ const App: React.FC = () => {
 
                             {((isGeneratingPdf && currentView !== 'pca') || currentView === 'supplier_quality') && (
                                 <div className="animate-fade-in mt-8">
-                                    <SupplierAnalysis data={multiTrendData} material={selectedMaterial} category={selectedCategory} isPdfMode={isEffectiveWhiteTheme} />
+                                    <SupplierAnalysis data={multiTrendData} material={selectedMaterial} category={selectedCategory} isPdfMode={true} />
                                 </div>
                             )}
 
@@ -1178,7 +1099,7 @@ const App: React.FC = () => {
                                     <PcaAnalysisView 
                                         data={multiTrendData} 
                                         selectedMaterial={selectedMaterial} 
-                                        isPdfMode={isEffectiveWhiteTheme} 
+                                        isPdfMode={isGeneratingPdf} 
                                     />
                                 </div>
                             )}
@@ -1199,7 +1120,7 @@ const App: React.FC = () => {
                                                 if (chartData.length === 0) return null;
                                                 const cleanLabel = nutrient.label.replace(/\s*\(.*?\)/, '');
                                                 return (
-                                                    <div key={`pdf-monthly-${nutrient.key}`} className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col h-[260px]">
+                                                    <div key={`pdf-monthly-${nutrient.key}`} className="bg-slate-100 border border-slate-300 rounded-xl p-4 shadow-sm flex flex-col h-[260px]">
                                                         <h3 className="text-xs font-bold text-slate-800 mb-3 uppercase tracking-wider flex items-center">
                                                             <span className="mr-1.5">{getNutrientIcon(nutrient.key, "w-3.5 h-3.5 text-sky-700")}</span>
                                                             {cleanLabel} ({nutrient.label.includes('%') ? '%' : nutrient.label.includes('ppm') ? 'ppm' : 'ppb'})
@@ -1212,6 +1133,7 @@ const App: React.FC = () => {
                                                                 isCompact={true}
                                                                 showAxes={true}
                                                                 isPdfMode={true}
+                                                                hideBrush={true}
                                                             />
                                                         </div>
                                                     </div>
@@ -1234,7 +1156,7 @@ const App: React.FC = () => {
                                                 if (chartData.length === 0) return null;
                                                 const cleanLabel = nutrient.label.replace(/\s*\(.*?\)/, '');
                                                 return (
-                                                    <div key={`pdf-monthly-myco-${nutrient.key}`} className="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex flex-col h-[260px]">
+                                                    <div key={`pdf-monthly-myco-${nutrient.key}`} className="bg-slate-100 border border-slate-300 rounded-xl p-4 shadow-sm flex flex-col h-[260px]">
                                                         <h3 className="text-xs font-bold text-slate-800 mb-3 uppercase tracking-wider flex items-center">
                                                             <span className="mr-1.5">{getNutrientIcon(nutrient.key, "w-3.5 h-3.5 text-sky-700")}</span>
                                                             {cleanLabel} ({nutrient.label.includes('ppb') ? 'ppb' : 'ppm'})
@@ -1247,6 +1169,7 @@ const App: React.FC = () => {
                                                                 isCompact={true}
                                                                 showAxes={true}
                                                                 isPdfMode={true}
+                                                                hideBrush={true}
                                                             />
                                                         </div>
                                                     </div>
@@ -1274,6 +1197,7 @@ const App: React.FC = () => {
                                 data={activeZoomedData.data} 
                                 nutrient={activeZoomedData.config.label} 
                                 color={activeZoomedData.config.color}
+                                isPdfMode={true}
                             />
                         )}
                         {zoomConfig.type === 'histogram' && (
@@ -1281,12 +1205,14 @@ const App: React.FC = () => {
                                 data={activeZoomedData.data} 
                                 nutrient={activeZoomedData.config.label} 
                                 color={activeZoomedData.config.color}
+                                isPdfMode={true}
                             />
                         )}
                         {zoomConfig.type === 'monthly' && (
                              <MonthlyTrendChart 
                                 data={activeZoomedData.data} 
                                 nutrient={activeZoomedData.config.label} 
+                                isPdfMode={true}
                             />
                         )}
                     </div>
@@ -1294,16 +1220,6 @@ const App: React.FC = () => {
             </ChartZoomModal>
 
             <DataFormatModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-
-            <GoogleSheetModal
-                isOpen={isSheetModalOpen}
-                onClose={() => setIsSheetModalOpen(false)}
-                onCsvDataLoaded={handleGoogleSheetLoaded}
-                isLoading={isLoading}
-                setIsLoading={setIsLoading}
-                onError={setError}
-                onSuccess={setInfoNotice}
-            />
         </div>
     );
 };

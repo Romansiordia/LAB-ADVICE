@@ -60,7 +60,7 @@ export const ClientComparison: React.FC<ClientComparisonProps> = ({ clientName, 
       id="client-comparison-section" 
       className={`${
         isPdfMode 
-          ? 'bg-white border-2 border-sky-400 text-slate-800 shadow-sm' 
+          ? 'bg-slate-100 border-2 border-sky-400 text-slate-800 shadow-sm' 
           : 'bg-gradient-to-br from-[#0c192e] to-[#040d1a] border-2 border-ui-accent/30 text-slate-100 shadow-[0_0_20px_rgba(0,222,255,0.06)]'
       } rounded-2xl p-5 md:p-6 mb-8 animate-fade-in`}
     >
@@ -102,7 +102,7 @@ export const ClientComparison: React.FC<ClientComparisonProps> = ({ clientName, 
           id="kpi-card-deviation" 
           className={`${
             isPdfMode 
-              ? 'bg-slate-50 border-slate-200 shadow-sm' 
+              ? 'bg-white border-slate-300 shadow-sm' 
               : 'bg-[#091122]/90 border-ui-border/80 hover:border-ui-accent/20'
           } border rounded-xl p-4 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group`}
         >
@@ -160,7 +160,7 @@ export const ClientComparison: React.FC<ClientComparisonProps> = ({ clientName, 
           id="kpi-card-rejection" 
           className={`${
             isPdfMode 
-              ? 'bg-slate-50 border-slate-200 shadow-sm' 
+              ? 'bg-white border-slate-300 shadow-sm' 
               : 'bg-[#091122]/90 border-ui-border/80 hover:border-ui-accent/20'
           } border rounded-xl p-4 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group`}
         >
@@ -216,10 +216,10 @@ export const ClientComparison: React.FC<ClientComparisonProps> = ({ clientName, 
       {/* Parameter Breakdown Details Table */}
       {kpis.parameterBreakdown && kpis.parameterBreakdown.length > 0 && (
         <div id="parameter-breakdown-details" className={`mb-6 rounded-xl overflow-hidden border ${
-          isPdfMode ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#091122]/70 border-ui-border/80 shadow-inner'
+          isPdfMode ? 'bg-white border-slate-300 shadow-sm' : 'bg-[#091122]/70 border-ui-border/80 shadow-inner'
         }`}>
           <div className={`px-4 py-3 border-b flex items-center justify-between ${
-            isPdfMode ? 'bg-slate-100 border-slate-200' : 'bg-[#0a1424] border-ui-border/80'
+            isPdfMode ? 'bg-slate-100 border-slate-300' : 'bg-[#0a1424] border-ui-border/80'
           }`}>
             <h4 className={`text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${
               isPdfMode ? 'text-slate-800' : 'text-slate-200'

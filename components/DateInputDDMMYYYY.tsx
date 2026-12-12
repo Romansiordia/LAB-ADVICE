@@ -114,9 +114,11 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
 
     return (
         <div className="relative">
-            <label htmlFor={id} className="block text-xs text-slate-400 mb-1">
-                {label}
-            </label>
+            {label && (
+                <label htmlFor={id} className="block text-xs font-medium text-slate-600 mb-1">
+                    {label}
+                </label>
+            )}
             <div className="relative flex items-center">
                 <input
                     type="text"
@@ -126,7 +128,7 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
                     onBlur={handleBlur}
                     placeholder="dd/mm/aaaa"
                     maxLength={10}
-                    className="w-full bg-ui-darkest border border-ui-border rounded-md shadow-sm pl-2.5 pr-8 py-1.5 text-xs focus:ring-1 focus:ring-ui-accent text-slate-100 placeholder:text-slate-500 font-mono tracking-wide"
+                    className="w-full bg-white border border-slate-300 rounded-lg shadow-sm pl-2.5 pr-8 py-1.5 text-xs focus:ring-2 focus:ring-sky-500/30 focus:border-sky-600 text-slate-900 placeholder:text-slate-400 font-mono tracking-wide outline-none"
                 />
                 
                 {/* Botón de ícono de calendario que abre el selector gráfico */}
@@ -135,7 +137,7 @@ export const DateInputDDMMYYYY: React.FC<DateInputDDMMYYYYProps> = ({
                     onClick={openCalendarPicker}
                     tabIndex={-1}
                     title="Abrir calendario interactivo"
-                    className="absolute right-1.5 p-1 text-slate-400 hover:text-ui-accent hover:bg-slate-700/50 rounded transition-colors"
+                    className="absolute right-1.5 p-1 text-slate-500 hover:text-sky-700 hover:bg-slate-100 rounded transition-colors cursor-pointer"
                 >
                     <Calendar className="w-3.5 h-3.5" />
                 </button>

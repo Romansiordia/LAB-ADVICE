@@ -10,6 +10,7 @@ interface MonthlyTrendChartProps {
     isCompact?: boolean;
     showAxes?: boolean;
     isPdfMode?: boolean;
+    hideBrush?: boolean;
 }
 
 export const MonthlyTrendChart: React.FC<MonthlyTrendChartProps> = ({ 
@@ -18,7 +19,8 @@ export const MonthlyTrendChart: React.FC<MonthlyTrendChartProps> = ({
     color,
     isCompact = false, 
     showAxes = false,
-    isPdfMode = false 
+    isPdfMode = false,
+    hideBrush = false
 }) => {
     const stats = useMemo(() => {
         if (!data || data.length === 0) return null;
@@ -82,20 +84,20 @@ export const MonthlyTrendChart: React.FC<MonthlyTrendChartProps> = ({
                     hide={isCompact && !showAxes}
                 />
                 
-                {!isPdfMode && (
-                    <Tooltip 
-                        contentStyle={{ 
-                            backgroundColor: '#132641', 
-                            border: '1px solid rgba(255,255,255,0.1)',
-                            boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-                            borderRadius: '8px',
-                            fontSize: '12px'
-                        }} 
-                        labelStyle={{ color: '#f1f5f9', fontWeight: 'bold' }}
-                        labelFormatter={(label) => new Date(label).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
-                        formatter={(value: number) => [value.toFixed(2), 'Promedio Mensual']}
-                    />
-                )}
+                <Tooltip 
+                    contentStyle={{ 
+                        backgroundColor: '#ffffff', 
+                        border: '1px solid #cbd5e1',
+                        boxShadow: '0 4px 12px -2px rgb(15 23 42 / 0.12)',
+                        borderRadius: '8px',
+                        fontSize: '12px',
+                        color: '#0f172a'
+                    }} 
+                    labelStyle={{ color: '#0f172a', fontWeight: 'bold' }}
+                    itemStyle={{ color: '#0369a1', fontWeight: '600' }}
+                    labelFormatter={(label) => new Date(label).toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
+                    formatter={(value: number) => [value.toFixed(2), 'Promedio Mensual']}
+                />
                 {!isCompact && (
                     <Legend 
                         verticalAlign="top" 
@@ -107,7 +109,7 @@ export const MonthlyTrendChart: React.FC<MonthlyTrendChartProps> = ({
                         )} 
                     />
                 )}
-                {!isCompact && !isPdfMode && (
+                {!isCompact && !hideBrush && (
                     <Brush 
                         dataKey="date" 
                         height={30} 

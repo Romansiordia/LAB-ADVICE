@@ -48,25 +48,25 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileParse, isLoading }
             onDragOver={handleDragOver}
             onDragEnter={handleDragEnter}
             onDragLeave={handleDragLeave}
-            className={`w-full relative transition-all duration-300 rounded-xl ${dragging ? 'scale-[1.02] shadow-md ring-2 ring-cyan-400' : ''}`}
+            className={`w-full relative transition-all duration-300 rounded-xl ${dragging ? 'scale-[1.02] shadow-md ring-2 ring-sky-500' : ''}`}
         >
-            <label htmlFor="file-upload" className={`flex items-center justify-center w-full px-4 py-3 border border-ui-border rounded-xl cursor-pointer bg-ui-card hover:bg-ui-darkest hover:border-cyan-300 transition-colors shadow-sm`}>
+            <label htmlFor="file-upload" className="flex items-center justify-center w-full px-4 py-3 border border-slate-300 rounded-xl cursor-pointer bg-white hover:bg-slate-50 hover:border-sky-500 transition-colors shadow-sm">
                 {isLoading ? (
                     <div className="flex items-center space-x-3">
-                        <svg className="animate-spin h-5 w-5 text-ui-accent" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <svg className="animate-spin h-5 w-5 text-sky-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                         </svg>
-                        <span className="text-sm font-medium text-slate-400">Procesando archivo...</span>
+                        <span className="text-sm font-medium text-slate-600">Procesando archivo...</span>
                     </div>
                 ) : (
                     <div className="flex items-center space-x-3">
-                        <div className="p-2 bg-ui-accent/10 text-ui-accent rounded-lg text-ui-accent">
+                        <div className="p-2 bg-sky-50 text-sky-700 border border-sky-200 rounded-lg">
                             <UploadIcon className="w-5 h-5" />
                         </div>
-                        <div className="flex flex-col">
-                            <span className="text-sm font-semibold text-slate-200">Subir archivo</span>
-                            <span className="text-[11px] font-semibold text-emerald-400 tracking-wider">Excel (.xlsx, .xls) o CSV</span>
+                        <div className="flex flex-col text-left">
+                            <span className="text-sm font-semibold text-slate-900">Subir archivo</span>
+                            <span className="text-[11px] font-semibold text-emerald-700 tracking-wider">Excel (.xlsx, .xls) o CSV</span>
                         </div>
                     </div>
                 )}

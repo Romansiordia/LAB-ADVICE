@@ -10,9 +10,10 @@ interface NutrientStatsTableProps {
     material?: string;
     category?: 'nutrients' | 'mycotoxins';
     isPdfMode?: boolean;
+    hideExportButton?: boolean;
 }
 
-export const NutrientStatsTable: React.FC<NutrientStatsTableProps> = ({ data, material, category, isPdfMode = false }) => {
+export const NutrientStatsTable: React.FC<NutrientStatsTableProps> = ({ data, material, category, isPdfMode = false, hideExportButton = false }) => {
     
     const statsData = useMemo(() => {
         if (!data || data.length === 0) return [];
@@ -133,25 +134,25 @@ export const NutrientStatsTable: React.FC<NutrientStatsTableProps> = ({ data, ma
             case 'high':
                 return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-ui-warning/20 text-ui-warning">Alto</span>;
             default:
-                return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-ui-dark text-slate-400">N/A</span>;
+                return <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 text-slate-600 border border-slate-200">N/A</span>;
         }
     };
 
     return (
         <div className="flex flex-col h-full">
-            {!isPdfMode && (
+            {!hideExportButton && (
                 <div className="flex justify-end mb-2">
                     <button 
                         onClick={handleDownloadCsv}
-                        className="flex items-center text-xs bg-ui-accent/10 text-ui-accent hover:bg-ui-accent/20 text-ui-accent py-1.5 px-3 rounded transition-colors border border-ui-accent/30"
+                        className="flex items-center text-xs bg-sky-50 text-sky-700 hover:bg-sky-100 py-1.5 px-3 rounded-lg transition-colors border border-sky-200 cursor-pointer"
                         title="Descargar tabla en CSV"
                     >
                         <DownloadIcon />
-                        <span className="ml-1 font-medium">Descargar CSV</span>
+                        <span className="ml-1 font-semibold">Descargar CSV</span>
                     </button>
                 </div>
             )}
-            <div className={`overflow-auto flex-1 border rounded-xl ${isPdfMode ? 'border-slate-200 shadow-sm bg-white' : 'border-ui-border'}`}>
+            <div className={`overflow-auto flex-1 border rounded-xl ${isPdfMode ? 'border-slate-300 shadow-sm bg-white' : 'border-ui-border'}`}>
                 <table className={`min-w-full text-sm ${isPdfMode ? 'divide-y divide-slate-200' : 'divide-y divide-ui-border'}`}>
                     <thead className={`sticky top-0 z-10 shadow-sm ${isPdfMode ? 'bg-slate-100 border-b border-slate-300 text-slate-800' : 'bg-ui-darkest'}`}>
                         <tr>

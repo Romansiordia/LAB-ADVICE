@@ -106,7 +106,7 @@ export const SupplierAnalysis: React.FC<SupplierAnalysisProps> = ({ data, materi
     if (!suppliersData) {
         return (
             <div className={`border rounded-2xl p-6 text-center ${
-                isPdfMode ? 'bg-white border-slate-200 text-slate-500' : 'bg-ui-card border-ui-border text-slate-400'
+                isPdfMode ? 'bg-slate-100 border-slate-300 text-slate-600' : 'bg-ui-card border-ui-border text-slate-400'
             }`}>
                 No hay datos de proveedores suficientes para el análisis.
             </div>
@@ -124,10 +124,10 @@ export const SupplierAnalysis: React.FC<SupplierAnalysisProps> = ({ data, materi
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {suppliersData.map(supplier => (
                     <div key={supplier.name} className={`border rounded-2xl shadow-sm overflow-hidden flex flex-col ${
-                        isPdfMode ? 'bg-white border-slate-200 text-slate-800' : 'bg-ui-card border-ui-border'
+                        isPdfMode ? 'bg-slate-100 border-slate-300 text-slate-800' : 'bg-ui-card border-ui-border'
                     }`}>
                         <div className={`px-6 py-4 border-b flex justify-between items-center ${
-                            isPdfMode ? 'bg-slate-100 border-slate-200' : 'bg-ui-darkest border-ui-border'
+                            isPdfMode ? 'bg-slate-200/70 border-slate-300' : 'bg-ui-darkest border-ui-border'
                         }`}>
                             <h3 className={`text-lg font-bold ${
                                 isPdfMode ? 'text-slate-900' : 'text-slate-100'
@@ -192,7 +192,7 @@ export const SupplierAnalysis: React.FC<SupplierAnalysisProps> = ({ data, materi
                                         const stdDev = stdDevValue as number;
                                         return (
                                         <div key={`var-${nutrient}`} className={`rounded-lg p-3 border flex justify-between items-center ${
-                                            isPdfMode ? 'bg-slate-50 border-slate-200 shadow-sm' : 'bg-ui-darkest border-ui-border'
+                                            isPdfMode ? 'bg-white border-slate-300 shadow-sm' : 'bg-ui-darkest border-ui-border'
                                         }`}>
                                             <span className={`text-xs font-semibold truncate mr-2 ${isPdfMode ? 'text-slate-600' : 'text-slate-400'}`} title={nutrient}>
                                                 {nutrient.replace(' (%)', '')}

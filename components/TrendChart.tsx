@@ -9,30 +9,31 @@ interface TrendChartProps {
     color?: string;
     isCompact?: boolean;
     isPdfMode?: boolean;
+    hideBrush?: boolean;
 }
 
 const CustomTooltip = ({ active, payload, label }: any) => {
     if (active && payload && payload.length) {
         const dataItem = payload[0].payload;
         return (
-            <div className="bg-[#132641] border border-white/10 p-3 rounded-lg shadow-xl text-xs space-y-1.5 min-w-[160px]">
-                <p className="text-slate-100 font-bold border-b border-white/10 pb-1 mb-1">
+            <div className="bg-white border border-slate-200 p-3 rounded-lg shadow-lg text-xs space-y-1.5 min-w-[160px] text-slate-800">
+                <p className="text-slate-900 font-bold border-b border-slate-200 pb-1 mb-1">
                     {isNaN(Date.parse(label)) ? label : new Date(label).toLocaleDateString('es-ES', { dateStyle: 'medium' })}
                 </p>
                 {dataItem.noId && (
-                    <p className="text-slate-300">
-                        <span className="font-semibold text-ui-accent">ID Muestra:</span>{' '}
-                        <span className="font-mono bg-ui-darkest/40 px-1 py-0.5 rounded text-[11px] text-slate-100">{dataItem.noId}</span>
+                    <p className="text-slate-600">
+                        <span className="font-semibold text-sky-700">ID Muestra:</span>{' '}
+                        <span className="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-[11px] text-slate-900">{dataItem.noId}</span>
                     </p>
                 )}
                 {dataItem.lote && (
-                    <p className="text-slate-300">
-                        <span className="font-semibold text-slate-400">Lote:</span>{' '}
-                        <span className="font-mono bg-ui-darkest/40 px-1 py-0.5 rounded text-[11px] text-slate-100">{dataItem.lote}</span>
+                    <p className="text-slate-600">
+                        <span className="font-semibold text-slate-700">Lote:</span>{' '}
+                        <span className="font-mono bg-slate-100 px-1.5 py-0.5 rounded text-[11px] text-slate-900">{dataItem.lote}</span>
                     </p>
                 )}
-                <p className="text-slate-100 font-semibold mt-1">
-                    {payload[0].name}: <span className="text-ui-accent text-sm font-bold">{dataItem.value}</span>
+                <p className="text-slate-900 font-semibold mt-1">
+                    {payload[0].name}: <span className="text-sky-700 text-sm font-bold">{dataItem.value}</span>
                 </p>
             </div>
         );
@@ -40,7 +41,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
     return null;
 };
 
-export const TrendChart: React.FC<TrendChartProps> = ({ data, nutrient, color, isCompact = false, isPdfMode = false }) => {
+export const TrendChart: React.FC<TrendChartProps> = ({ data, nutrient, color, isCompact = false, isPdfMode = false, hideBrush = false }) => {
     const stats = useMemo(() => {
         if (!data || data.length === 0) return null;
         
@@ -105,7 +106,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({ data, nutrient, color, i
                     hide={isCompact} 
                 />
                 
-                {!isPdfMode && <Tooltip content={<CustomTooltip />} />}
+                <Tooltip content={<CustomTooltip />} />
                 {!isCompact && (
                     <Legend 
                         verticalAlign="top" 
@@ -117,7 +118,7 @@ export const TrendChart: React.FC<TrendChartProps> = ({ data, nutrient, color, i
                         )} 
                     />
                 )}
-                {!isCompact && !isPdfMode && (
+                {!isCompact && !hideBrush && (
                     <Brush 
                         dataKey="date" 
                         height={30} 

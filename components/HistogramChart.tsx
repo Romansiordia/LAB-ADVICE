@@ -95,19 +95,19 @@ export const HistogramChart: React.FC<HistogramChartProps> = ({ data, nutrient, 
                     hide={isCompact}
                 />
                 
-                {!isPdfMode && (
-                    <Tooltip 
-                        contentStyle={{ 
-                            backgroundColor: '#132641', 
-                            border: '1px solid rgba(255,255,255,0.1)',
-                            boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-                            borderRadius: '8px',
-                            fontSize: '12px'
-                        }} 
-                        labelStyle={{ color: '#f1f5f9', fontWeight: 'bold' }}
-                        cursor={{ fill: '#f1f5f9' }}
-                    />
-                )}
+                <Tooltip 
+                    contentStyle={{ 
+                        backgroundColor: '#ffffff', 
+                        border: '1px solid #cbd5e1',
+                        boxShadow: '0 4px 12px -2px rgb(15 23 42 / 0.12)',
+                        borderRadius: '8px',
+                        fontSize: '12px',
+                        color: '#0f172a'
+                    }} 
+                    labelStyle={{ color: '#0f172a', fontWeight: 'bold' }}
+                    itemStyle={{ color: '#0369a1', fontWeight: '600' }}
+                    cursor={{ fill: 'rgba(2, 132, 199, 0.08)' }}
+                />
                 {!isCompact && (
                     <Legend 
                         formatter={() => (

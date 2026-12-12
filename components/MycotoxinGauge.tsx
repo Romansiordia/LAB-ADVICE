@@ -73,7 +73,7 @@ export const MycotoxinGauge: React.FC<MycotoxinGaugeProps> = ({
             onClick={onClick}
             className={`${
                 isPdfMode 
-                    ? 'bg-white rounded-xl border border-slate-200 shadow-sm text-slate-800' 
+                    ? 'bg-slate-100 rounded-xl border border-slate-300 hover:border-slate-400 shadow-sm text-slate-800' 
                     : 'bg-[#0f1d30] rounded-xl border border-white/5 shadow-lg group hover:border-[#38bdf8]/30'
             } p-5 flex flex-col justify-between relative overflow-hidden transition-all duration-300 cursor-pointer select-none`}
         >
