@@ -1,6 +1,6 @@
 
-import React, { useState, useMemo, useEffect, startTransition } from 'react';
-import { TrendingUp, CalendarRange, BarChart3, Table2, Truck, Wheat, ShieldAlert } from 'lucide-react';
+import React, { useState, useMemo, useEffect, useRef, startTransition } from 'react';
+import { TrendingUp, CalendarRange, BarChart3, Table2, Truck, Wheat, ShieldAlert, ArrowUp } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { LoginScreen } from './components/LoginScreen';
 import { MultiTrendChart } from './components/MultiTrendChart';
@@ -157,6 +157,16 @@ const App: React.FC = () => {
     const [startDate, setStartDate] = useState<string | null>(null);
     const [endDate, setEndDate] = useState<string | null>(null);
     const [infoNotice, setInfoNotice] = useState<string | null>(null);
+    const scrollContainerRef = useRef<HTMLDivElement>(null);
+    const [showScrollTop, setShowScrollTop] = useState(false);
+
+    const handleMainScroll = (e: React.UIEvent<HTMLDivElement>) => {
+        setShowScrollTop(e.currentTarget.scrollTop > 240);
+    };
+
+    const scrollToTop = () => {
+        scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    };
     
     const processParsedRows = (parsedData: any[], sourceLabel: string, isExcel: boolean) => {
         // Normalización de cabeceras de columnas (eliminación de tildes, símbolos, espacios)
@@ -590,11 +600,11 @@ const App: React.FC = () => {
                 onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
             />
 
-            <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-auto relative h-screen bg-white">
+            <main className="flex-1 flex flex-col min-w-0 h-screen overflow-hidden relative bg-white">
                 {isSidebarCollapsed && (
                     <button 
                         onClick={() => setIsSidebarCollapsed(false)}
-                        className="hidden md:flex absolute top-4 left-4 z-40 p-2 bg-white border border-slate-200 text-slate-600 hover:text-sky-700 hover:bg-slate-50 rounded-lg shadow-sm transition-all hover:scale-105"
+                        className="hidden md:flex absolute top-5 left-3 z-40 p-2 bg-white border border-slate-300 text-slate-600 hover:text-sky-700 hover:bg-slate-50 rounded-lg shadow-sm transition-all hover:scale-105 cursor-pointer"
                         title="Expandir menú"
                     >
                         <ChevronRightIcon />
@@ -603,30 +613,34 @@ const App: React.FC = () => {
 
                 {/* Mobile Toggle (Simple visible version) */}
                 {!isSidebarCollapsed && (
-                    <button 
-                        onClick={() => setIsSidebarCollapsed(true)}
-                        className="md:hidden mb-4 p-2 bg-white border border-slate-200 text-slate-700 rounded-lg flex items-center justify-center w-full shadow-sm"
-                    >
-                        <span className="text-sm font-semibold mr-2">Ocultar Filtros</span>
-                        <ChevronLeftIcon />
-                    </button>
+                    <div className="md:hidden px-4 pt-4 shrink-0">
+                        <button 
+                            onClick={() => setIsSidebarCollapsed(true)}
+                            className="p-2 bg-white border border-slate-300 text-slate-700 rounded-lg flex items-center justify-center w-full shadow-sm"
+                        >
+                            <span className="text-sm font-semibold mr-2">Ocultar Filtros</span>
+                            <ChevronLeftIcon />
+                        </button>
+                    </div>
                 )}
                 {isSidebarCollapsed && (
-                    <button 
-                        onClick={() => setIsSidebarCollapsed(false)}
-                        className="md:hidden mb-4 p-2 bg-white border border-slate-200 text-sky-700 rounded-lg flex items-center justify-center w-full shadow-sm"
-                    >
-                        <span className="text-sm font-semibold mr-2">Mostrar Filtros</span>
-                        <ChevronRightIcon />
-                    </button>
+                    <div className="md:hidden px-4 pt-4 shrink-0">
+                        <button 
+                            onClick={() => setIsSidebarCollapsed(false)}
+                            className="p-2 bg-white border border-slate-300 text-sky-700 rounded-lg flex items-center justify-center w-full shadow-sm"
+                        >
+                            <span className="text-sm font-semibold mr-2">Mostrar Filtros</span>
+                            <ChevronRightIcon />
+                        </button>
+                    </div>
                 )}
 
                 {isLoading ? (
-                     <div className="flex items-center justify-center h-full">
+                     <div className="flex-1 overflow-y-auto flex items-center justify-center p-4 md:p-6 lg:p-8">
                         <div className="animate-spin h-10 w-10 border-4 border-sky-600 border-t-transparent rounded-full"></div>
                     </div>
                 ) : rawData.length === 0 ? (
-                    <div className="flex items-center justify-center h-full py-8">
+                    <div className="flex-1 overflow-y-auto flex items-center justify-center p-4 md:p-6 lg:p-8">
                         <div className="text-center p-8 bg-slate-100 border border-slate-300 rounded-2xl max-w-lg w-full shadow-lg flex flex-col items-center">
                             <h2 className="text-2xl font-bold text-slate-900 mb-2">Cargar Datos de Laboratorio</h2>
                             <p className="text-slate-600 mb-6 text-sm">
@@ -646,8 +660,9 @@ const App: React.FC = () => {
                     </div>
                 ) : (
                     <>
-                        <header className="mb-6 max-w-[1600px] mx-auto px-2 md:px-4">
-                            <div className="bg-slate-100 rounded-xl border border-slate-300 shadow-sm p-3.5 md:p-4 flex flex-col xl:flex-row items-center justify-between gap-4">
+                        <div className={`shrink-0 z-30 bg-white px-4 md:px-6 lg:px-8 pt-4 md:pt-5 pb-3 border-b border-slate-200/80 ${isSidebarCollapsed ? 'md:pl-14' : ''}`}>
+                            <header className="max-w-[1600px] mx-auto px-2 md:px-4">
+                                <div className="bg-slate-100 rounded-xl border border-slate-300 shadow-sm p-3.5 md:p-4 flex flex-col xl:flex-row items-center justify-between gap-4">
                                 <div className="flex flex-wrap items-center justify-center xl:justify-start xl:pl-6 2xl:pl-14 gap-2 w-full xl:flex-1">
                                     <div role="group" aria-label="Categoría de análisis" className="flex items-center justify-center gap-2">
                                         <button
@@ -750,13 +765,19 @@ const App: React.FC = () => {
                                         )}
                                     </button>
                                 </div>
-                            </div>
-                        </header>
+                                </div>
+                            </header>
+                        </div>
                         
-                        <div 
-                            className="max-w-[1600px] mx-auto p-2 md:p-4 bg-white text-slate-900 transition-all duration-300" 
-                            id="report-content"
+                        <div
+                            ref={scrollContainerRef}
+                            onScroll={handleMainScroll}
+                            className="flex-1 overflow-y-auto px-4 md:px-6 lg:px-8 pt-4 pb-10 scroll-smooth"
                         >
+                            <div 
+                                className="max-w-[1600px] mx-auto p-2 md:p-4 bg-white text-slate-900 transition-all duration-300" 
+                                id="report-content"
+                            >
                             {selectedCliente !== ALL_FILTER && (
                                 <ClientComparison 
                                     clientName={selectedCliente} 
@@ -1167,7 +1188,21 @@ const App: React.FC = () => {
                                 </div>
                             )}
 
+                            </div>
                         </div>
+
+                        {showScrollTop && !isGeneratingPdf && (
+                            <button
+                                type="button"
+                                onClick={scrollToTop}
+                                title="Volver arriba"
+                                aria-label="Volver arriba"
+                                className="fixed bottom-6 right-7 z-40 flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-lg border border-sky-700/30 transition-all hover:scale-105 cursor-pointer"
+                            >
+                                <ArrowUp className="w-4 h-4" />
+                                <span>Subir</span>
+                            </button>
+                        )}
                     </>
                 )}
             </main>
