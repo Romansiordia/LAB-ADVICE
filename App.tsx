@@ -1,6 +1,6 @@
 
 import React, { useState, useMemo, useEffect, useRef, startTransition } from 'react';
-import { TrendingUp, CalendarRange, BarChart3, Table2, Truck, Wheat, ShieldAlert, ArrowUp } from 'lucide-react';
+import { TrendingUp, CalendarRange, BarChart3, Table2, Truck, Wheat, ShieldAlert, ArrowUp, FileDown } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { LoginScreen } from './components/LoginScreen';
 import { MultiTrendChart } from './components/MultiTrendChart';
@@ -26,7 +26,6 @@ import { FileUpload } from './components/FileUpload';
 import { InfoIcon } from './components/icons/InfoIcon';
 import { KpiCard } from './components/KpiCard';
 import { getNutrientIcon } from './components/icons/getNutrientIcon';
-import { DownloadIcon } from './components/icons/DownloadIcon';
 import { ShieldCheckIcon } from './components/icons/ShieldCheckIcon';
 import { SupplierAnalysis } from './components/SupplierAnalysis';
 import { ClientComparison } from './components/ClientComparison';
@@ -735,6 +734,26 @@ const App: React.FC = () => {
                                             </button>
                                         ))}
                                     </nav>
+
+                                    <div className="hidden sm:block h-7 w-px bg-slate-300 mx-1" aria-hidden="true" />
+
+                                    <button
+                                        type="button"
+                                        onClick={handleGeneratePdf}
+                                        disabled={multiTrendData.length === 0 || isLoading || isGeneratingPdf}
+                                        title="Exportar PDF"
+                                        aria-label="Exportar PDF"
+                                        className="group relative flex items-center justify-center w-11 h-10 rounded-lg transition-all border bg-slate-200/75 border-slate-300/80 text-slate-700 hover:bg-sky-600 hover:text-white hover:border-sky-600 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                                    >
+                                        {isGeneratingPdf ? (
+                                            <div className="animate-spin h-4 w-4 border-2 border-current border-t-transparent rounded-full" />
+                                        ) : (
+                                            <FileDown className="w-5 h-5" strokeWidth={2} />
+                                        )}
+                                        <span className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shadow-md z-50">
+                                            {isGeneratingPdf ? 'Generando PDF...' : 'Exportar PDF'}
+                                        </span>
+                                    </button>
                                 </div>
                                 <div className="flex flex-wrap items-center justify-center xl:justify-end gap-3 w-full xl:w-auto shrink-0">
                                     <select
@@ -746,24 +765,6 @@ const App: React.FC = () => {
                                             <option key={mat} value={mat}>{mat}</option>
                                         ))}
                                     </select>
-                                    <button
-                                        onClick={handleGeneratePdf}
-                                        className="flex items-center justify-center bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 px-4 rounded-lg transition-all shadow-sm shrink-0 disabled:opacity-50 cursor-pointer"
-                                        disabled={multiTrendData.length === 0 || isLoading || isGeneratingPdf}
-                                        title="Descargar Reporte PDF con fondo blanco"
-                                    >
-                                        {isGeneratingPdf ? (
-                                            <div className="flex items-center space-x-2">
-                                                <div className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full" />
-                                                <span className="text-xs">Generando PDF...</span>
-                                            </div>
-                                        ) : (
-                                            <div className="flex items-center space-x-1.5">
-                                                <DownloadIcon />
-                                                <span className="text-xs">Exportar PDF</span>
-                                            </div>
-                                        )}
-                                    </button>
                                 </div>
                                 </div>
                             </header>
