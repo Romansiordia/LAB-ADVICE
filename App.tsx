@@ -1,6 +1,6 @@
 
 import React, { useState, useMemo, useEffect, startTransition } from 'react';
-import { TrendingUp, CalendarRange, BarChart3, Table2, Truck, ScatterChart, Wheat, ShieldAlert } from 'lucide-react';
+import { TrendingUp, CalendarRange, BarChart3, Table2, Truck, Wheat, ShieldAlert } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { LoginScreen } from './components/LoginScreen';
 import { MultiTrendChart } from './components/MultiTrendChart';
@@ -30,7 +30,6 @@ import { DownloadIcon } from './components/icons/DownloadIcon';
 import { ShieldCheckIcon } from './components/icons/ShieldCheckIcon';
 import { SupplierAnalysis } from './components/SupplierAnalysis';
 import { ClientComparison } from './components/ClientComparison';
-import { PcaAnalysisView } from './components/PcaAnalysisView';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { parseFlexibleDate, detectDateFormat } from './dateParser';
@@ -46,7 +45,7 @@ declare const Papa: any;
 declare const XLSX: any;
 
 const ALL_FILTER = 'Todos';
-type ViewMode = 'general' | 'histograms' | 'monthly_trends' | 'statistics' | 'supplier_quality' | 'pca';
+type ViewMode = 'general' | 'histograms' | 'monthly_trends' | 'statistics' | 'supplier_quality';
 type ZoomType = 'daily' | 'histogram' | 'monthly';
 
 interface ZoomConfig {
@@ -135,8 +134,7 @@ const App: React.FC = () => {
                 const pdf = new jsPDF('p', 'mm', [pdfWidth, pdfHeight]);
                 pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
                 
-                const reportPrefix = currentView === 'pca' ? 'Analisis_PCA' : 'Calidad';
-                pdf.save(`Reporte_${reportPrefix}_${selectedMaterial}_${new Date().toISOString().split('T')[0]}.pdf`);
+                pdf.save(`Reporte_Calidad_${selectedMaterial}_${new Date().toISOString().split('T')[0]}.pdf`);
             }
         } catch (error) {
             console.error('Error al generar PDF:', error);
@@ -651,42 +649,6 @@ const App: React.FC = () => {
                         <header className="mb-6 max-w-[1600px] mx-auto px-2 md:px-4">
                             <div className="bg-slate-100 rounded-xl border border-slate-300 shadow-sm p-3.5 md:p-4 flex flex-col xl:flex-row items-center justify-between gap-4">
                                 <div className="flex flex-wrap items-center justify-center xl:justify-start xl:pl-6 2xl:pl-14 gap-2 w-full xl:flex-1">
-                                    <nav aria-label="Vistas principales" className="flex flex-wrap items-center justify-center xl:justify-start gap-2">
-                                        {[
-                                            { id: 'general', label: 'Tendencias', Icon: TrendingUp },
-                                            { id: 'monthly_trends', label: 'Tendencias Mensuales', Icon: CalendarRange },
-                                            { id: 'histograms', label: 'Distribución', Icon: BarChart3 },
-                                            { id: 'statistics', label: 'Estadísticas', Icon: Table2 },
-                                            { id: 'supplier_quality', label: 'Proveedores', Icon: Truck },
-                                            { id: 'pca', label: 'Análisis PCA', Icon: ScatterChart }
-                                        ].map(({ id, label, Icon }) => (
-                                            <button
-                                                key={id}
-                                                type="button"
-                                                title={label}
-                                                aria-label={label}
-                                                aria-pressed={currentView === id}
-                                                onClick={() => {
-                                                    startTransition(() => {
-                                                        setCurrentView(id as ViewMode);
-                                                    });
-                                                }}
-                                                className={`group relative flex items-center justify-center w-11 h-10 rounded-lg transition-all border cursor-pointer ${
-                                                    currentView === id
-                                                        ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
-                                                        : 'bg-slate-200/75 border-slate-300/80 text-slate-700 hover:bg-slate-200 hover:text-slate-900'
-                                                }`}
-                                            >
-                                                <Icon className="w-5 h-5" strokeWidth={2} />
-                                                <span className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shadow-md z-50">
-                                                    {label}
-                                                </span>
-                                            </button>
-                                        ))}
-                                    </nav>
-
-                                    <div className="hidden sm:block h-7 w-px bg-slate-300 mx-1" aria-hidden="true" />
-
                                     <div role="group" aria-label="Categoría de análisis" className="flex items-center justify-center gap-2">
                                         <button
                                             type="button"
@@ -723,6 +685,41 @@ const App: React.FC = () => {
                                             </span>
                                         </button>
                                     </div>
+
+                                    <div className="hidden sm:block h-7 w-px bg-slate-300 mx-1" aria-hidden="true" />
+
+                                    <nav aria-label="Vistas principales" className="flex flex-wrap items-center justify-center xl:justify-start gap-2">
+                                        {[
+                                            { id: 'general', label: 'Tendencias', Icon: TrendingUp },
+                                            { id: 'monthly_trends', label: 'Tendencias Mensuales', Icon: CalendarRange },
+                                            { id: 'histograms', label: 'Distribución', Icon: BarChart3 },
+                                            { id: 'statistics', label: 'Estadísticas', Icon: Table2 },
+                                            { id: 'supplier_quality', label: 'Proveedores', Icon: Truck }
+                                        ].map(({ id, label, Icon }) => (
+                                            <button
+                                                key={id}
+                                                type="button"
+                                                title={label}
+                                                aria-label={label}
+                                                aria-pressed={currentView === id}
+                                                onClick={() => {
+                                                    startTransition(() => {
+                                                        setCurrentView(id as ViewMode);
+                                                    });
+                                                }}
+                                                className={`group relative flex items-center justify-center w-11 h-10 rounded-lg transition-all border cursor-pointer ${
+                                                    currentView === id
+                                                        ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+                                                        : 'bg-slate-200/75 border-slate-300/80 text-slate-700 hover:bg-slate-200 hover:text-slate-900'
+                                                }`}
+                                            >
+                                                <Icon className="w-5 h-5" strokeWidth={2} />
+                                                <span className="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity shadow-md z-50">
+                                                    {label}
+                                                </span>
+                                            </button>
+                                        ))}
+                                    </nav>
                                 </div>
                                 <div className="flex flex-wrap items-center justify-center xl:justify-end gap-3 w-full xl:w-auto shrink-0">
                                     <select
@@ -824,13 +821,13 @@ const App: React.FC = () => {
                                         <span className="ml-2">Resumen Estadístico Completo</span>
                                     </h2>
                                     <div className="border border-slate-200 rounded-xl overflow-hidden p-2 bg-slate-50/50">
-                                        <NutrientStatsTable data={multiTrendData} material={selectedMaterial} isPdfMode={true} />
+                                        <NutrientStatsTable data={multiTrendData} material={selectedMaterial} isPdfMode={true} hideExportButton={true} />
                                     </div>
                                 </div>
                             )}
 
 
-                            {((isGeneratingPdf && currentView !== 'pca') || ['general', 'histograms', 'monthly_trends'].includes(currentView)) && (
+                            {(isGeneratingPdf || ['general', 'histograms', 'monthly_trends'].includes(currentView)) && (
                                 <div className="space-y-8">
 
                                     {selectedCategory === 'mycotoxins' && (
@@ -1070,7 +1067,7 @@ const App: React.FC = () => {
                                 </div>
                             )}
                             
-                            {((isGeneratingPdf && currentView !== 'pca') || currentView === 'statistics') && (
+                            {(isGeneratingPdf || currentView === 'statistics') && (
                                 <div className="animate-fade-in mt-8 space-y-8">
                                     <div>
                                         <h2 className="text-xl font-bold mb-6 px-1 flex items-center text-slate-900">
@@ -1082,29 +1079,19 @@ const App: React.FC = () => {
                                                 <span className="mr-2"><TableIcon /></span> 
                                                 Tabla de Calidad: {selectedMaterial}
                                             </h3>
-                                            <NutrientStatsTable data={multiTrendData} material={selectedMaterial} category={selectedCategory} isPdfMode={true} hideExportButton={isGeneratingPdf} />
+                                            <NutrientStatsTable data={multiTrendData} material={selectedMaterial} category={selectedCategory} species={selectedSpecies} isPdfMode={true} hideExportButton={isGeneratingPdf} showInsights={true} />
                                         </div>
                                     </div>
                                 </div>
                             )}
 
-                            {((isGeneratingPdf && currentView !== 'pca') || currentView === 'supplier_quality') && (
+                            {(isGeneratingPdf || currentView === 'supplier_quality') && (
                                 <div className="animate-fade-in mt-8">
                                     <SupplierAnalysis data={multiTrendData} material={selectedMaterial} category={selectedCategory} isPdfMode={true} />
                                 </div>
                             )}
 
-                            {currentView === 'pca' && (
-                                <div className="animate-fade-in mt-8">
-                                    <PcaAnalysisView 
-                                        data={multiTrendData} 
-                                        selectedMaterial={selectedMaterial} 
-                                        isPdfMode={isGeneratingPdf} 
-                                    />
-                                </div>
-                            )}
-
-                            {(isGeneratingPdf && currentView !== 'pca') && (
+                            {isGeneratingPdf && (
                                 <div className="mt-8 space-y-8">
                                     <div className="border-t border-slate-200 pt-8">
                                         <h2 className="text-xl font-black text-slate-900 mb-2 px-1 flex items-center">
